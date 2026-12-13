@@ -1,0 +1,25 @@
+{
+  "name": "accessfy",
+  "displayName": "accessfy.ai",
+  "version": "0.2.0",
+  "description": "Check web pages, HTML and Word/PDF documents for WCAG 2.2 accessibility problems with accessfy.ai, see the score by POUR principle and standard, fix findings in your code, simulate a screen reader and get reports.",
+  "author": { "name": "accessfy.ai", "url": "https://accessfy.ai" },
+  "homepage": "https://accessfy.ai",
+  "keywords": ["accessibility", "wcag", "a11y", "ada", "section-508", "eaa", "en-301-549", "screen-reader", "mcp"],
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://accessfy.ai/support",
+  "termsOfServiceUrl": "https://accessfy.ai/terms",
+  "privacyPolicyUrl": "https://accessfy.ai/privacy-policy",
+  "documentationUrl": "https://accessfy.ai/docs/integrations",
+  "network": { "hosts": ["app.accessfy.ai", "registry.npmjs.org"] },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "accessfy.ai API key",
+      "description": "API key with the MCP server (mcp) permission. Create it in the accessfy.ai dashboard: Settings > API keys. Claude Code keeps it in its credential store, not in settings.json.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

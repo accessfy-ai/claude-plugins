@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "accessfy": {
+      "command": "npx",
+      "args": ["-y", "-p", "@accessfy/mcp@0.2.0", "accessfy-mcp"],
+      "env": {
+        "ACCESSFY_API_KEY": "${user_config.api_key}"
+      }
+    }
+  }
+}

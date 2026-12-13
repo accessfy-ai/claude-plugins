@@ -1,0 +1,17 @@
+{
+  "description": "After Claude writes or edits a web page or UI component file (.html, .htm, .jsx, .tsx, .vue, .svelte, .astro), shows one reminder per session that /accessfy:audit can check it. No network call, uses no scans. Turn it off with ACCESSFY_EDIT_REMINDER=0. Without Node.js on the PATH it stays silent.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; exec node \"${CLAUDE_PLUGIN_ROOT}/hooks/audit-reminder.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
