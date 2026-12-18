@@ -1,5 +1,5 @@
 ---
-description: Show how a screen reader moves through a page with accessfy.ai (announcements, Tab order, keyboard traps, unnamed fields)
+description: Show how a screen reader moves through a page with Accessfy (announcements, Tab order, keyboard traps, unnamed fields)
 argument-hint: "<url|file.html> [linear|headings|landmarks|links|forms|tab] [en|tr]"
 allowed-tools: mcp__plugin_accessfy_accessfy__accessfy_screen_reader_simulate, mcp__accessfy__accessfy_screen_reader_simulate, Read
 ---

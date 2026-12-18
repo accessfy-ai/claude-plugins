@@ -1,5 +1,5 @@
 ---
-description: Fix an accessfy.ai finding in the file open in your editor, using the element evidence from the page
+description: Fix an Accessfy finding in the file open in your editor, using the element evidence from the page
 argument-hint: "[finding # | rule | selector] [file]"
 allowed-tools: mcp__plugin_accessfy_accessfy__accessfy_get_element_evidence, mcp__accessfy__accessfy_get_element_evidence, mcp__plugin_accessfy_accessfy__accessfy_audit_page, mcp__accessfy__accessfy_audit_page, Read, Grep, Glob
 ---
@@ -16,7 +16,7 @@ Input: $ARGUMENTS
 
 ## 2. Pick the finding
 
-- Take the finding from the latest accessfy.ai result in this conversation, by its number (`n`), its `rule` or its `selector`.
+- Take the finding from the latest Accessfy result in this conversation, by its number (`n`), its `rule` or its `selector`.
 - If there is no result yet, ask for the page address and run `accessfy_audit_page` once (one scan). For a local `.html` file inside the project, pass its `path` if the tool's input schema has a `path` field; otherwise send its content as `html`.
 - If the finding is locked (`locked: true`), stop: there are no details to fix. Write `1 finding locked — upgrade your plan to see the details: https://accessfy.ai/pricing`. Do not try to get the details another way.
 

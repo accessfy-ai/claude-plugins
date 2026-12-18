@@ -1,24 +1,24 @@
 ---
-description: Save an accessfy.ai accessibility report for a page or HTML file as HTML, PDF, Excel, SARIF, Markdown or JSON
+description: Save an Accessfy accessibility report for a page or HTML file as HTML, PDF, Excel, SARIF, Markdown or JSON
 argument-hint: "[url|file.html] [html|pdf|xlsx|sarif|md|json] [A|AA|AAA]"
 allowed-tools: mcp__plugin_accessfy_accessfy__accessfy_export_report, mcp__accessfy__accessfy_export_report
 ---
 
-Save an accessfy.ai report file for one page.
+Save an Accessfy report file for one page.
 
 Input: $ARGUMENTS
 
 ## 1. Is the report tool there?
 
-The report comes from the accessfy.ai tool `accessfy_export_report`. Look for it in your tool list (as `mcp__plugin_accessfy_accessfy__accessfy_export_report` or `mcp__accessfy__accessfy_export_report`). The plugin's own accessfy.ai server includes it.
+The report comes from the Accessfy tool `accessfy_export_report`. Look for it in your tool list (as `mcp__plugin_accessfy_accessfy__accessfy_export_report` or `mcp__accessfy__accessfy_export_report`). The plugin's own Accessfy server includes it.
 
 Only if it is really not in your tool list, answer exactly this and stop:
-"The report tool is not available in this version of the accessfy.ai plugin. You can still check the page with /accessfy:audit."
-Do not write a report file yourself and do not present your own summary as an accessfy.ai report.
+"The report tool is not available in this version of the Accessfy plugin. You can still check the page with /accessfy:audit."
+Do not write a report file yourself and do not present your own summary as an Accessfy report.
 
 ## 2. Read the input
 
-- The first word is the target: a page address (`url`) or a local `.html` file inside the project (`path`, relative to the folder where Claude Code was started; the server reads the file itself, so do not read it or copy its content). Send one of them, never both. If the target is missing and this conversation has an accessfy.ai result, offer that page; otherwise ask.
+- The first word is the target: a page address (`url`) or a local `.html` file inside the project (`path`, relative to the folder where Claude Code was started; the server reads the file itself, so do not read it or copy its content). Send one of them, never both. If the target is missing and this conversation has an Accessfy result, offer that page; otherwise ask.
 - The second word is the format: `html`, `pdf`, `xlsx` (Excel), `sarif`, `md` (Markdown) or `json`. Default `html`. If the user did not name one, use `html` and say the other formats exist.
 - The third word is the gate level: `A`, `AA` or `AAA`. Default `AA`. The page is always scanned at WCAG 2.2 AAA; the report says "Scanned at WCAG 2.2 AAA · gate level <level>".
 - Report language (`language`): the user's language if it is `en`, `tr` or `nl`; otherwise `en`.
@@ -30,7 +30,7 @@ Do not write a report file yourself and do not present your own summary as an ac
 Call `accessfy_export_report` once with `url` or `path`, `format`, `level`, `language` and, if given, `out`. It uses one scan from the monthly allowance.
 
 What each plan gets is decided by the accessfy.ai service, not by you:
-- On a plan with summary reports only (Start), PDF and Excel come as a short summary (score, counts and the titles of the first findings).
+- On a plan with summary reports only (Free), PDF and Excel come as a short summary (score, counts and the titles of the first findings).
 - If a format is not in the plan, the tool says the plan does not include it. Write: "This report format is not in your plan. Upgrade your plan: https://accessfy.ai/pricing"
 
 If the result is an error (`isError`), report it in plain words and never say the page has no problems. Some error texts end with a line that starts with `reason:`. That line is for programs: never show it to the user; go by the sentence above it. If a message contains a status number or an internal error code, do not show it: say what went wrong and what to do.

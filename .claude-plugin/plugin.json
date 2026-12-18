@@ -1,9 +1,9 @@
 {
   "name": "accessfy",
-  "displayName": "accessfy.ai",
-  "version": "0.2.0",
-  "description": "Check web pages, HTML and Word/PDF documents for WCAG 2.2 accessibility problems with accessfy.ai, see the score by POUR principle and standard, fix findings in your code, simulate a screen reader and get reports.",
-  "author": { "name": "accessfy.ai", "url": "https://accessfy.ai" },
+  "displayName": "Accessfy Accessibility Checker – WCAG 2.2",
+  "version": "0.2.1",
+  "description": "Site · accessfy.ai — Check web pages, HTML and Word/PDF documents for WCAG 2.2 accessibility problems with Accessfy, see the score by POUR principle and standard, fix findings in your code, simulate a screen reader and get reports.",
+  "author": { "name": "Accessfy", "url": "https://accessfy.ai" },
   "homepage": "https://accessfy.ai",
   "keywords": ["accessibility", "wcag", "a11y", "ada", "section-508", "eaa", "en-301-549", "screen-reader", "mcp"],
   "license": "SEE LICENSE IN LICENSE",

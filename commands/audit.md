@@ -1,10 +1,10 @@
 ---
-description: Check a web page or an HTML file for WCAG 2.2 problems with accessfy.ai (scanned at AAA; score, gate level, POUR principles, standards, findings)
+description: Check a web page or an HTML file for WCAG 2.2 problems with Accessfy (scanned at AAA; score, gate level, POUR principles, standards, findings)
 argument-hint: "[url|file.html] [A|AA|AAA]"
 allowed-tools: mcp__plugin_accessfy_accessfy__accessfy_audit_page, mcp__accessfy__accessfy_audit_page, Read
 ---
 
-Check one page with accessfy.ai and show the result in the fixed layout below.
+Check one page with Accessfy and show the result in the fixed layout below.
 
 Input: $ARGUMENTS
 
@@ -21,7 +21,7 @@ Input: $ARGUMENTS
 
 ### Local files
 
-- If the input schema of `accessfy_audit_page` has a `path` field (the accessfy.ai server runs on this computer, which is how this plugin starts it), send the file with `path`: its path relative to the folder where Claude Code was started. Do not read the file and do not copy its content into the call. The server reads the file itself, together with the local CSS files it links to, so the result matches what a browser shows.
+- If the input schema of `accessfy_audit_page` has a `path` field (the Accessfy server runs on this computer, which is how this plugin starts it), send the file with `path`: its path relative to the folder where Claude Code was started. Do not read the file and do not copy its content into the call. The server reads the file itself, together with the local CSS files it links to, so the result matches what a browser shows.
 - The file must be inside the folder where Claude Code was started. If it is outside, ask the user to copy it into the project or to start Claude Code in its folder.
 - Only if the schema has no `path` field (a remote accessfy.ai server), read the file with `Read` and send its content as `html`. Then say that linked CSS files were not sent, so colour contrast and focus results can differ from the browser.
 - Send exactly one of `url`, `path` or `html`, never two of them.
@@ -29,7 +29,7 @@ Input: $ARGUMENTS
 ## 2. Save scans
 
 Every call uses one scan from the plan's monthly allowance.
-- If this conversation already has an accessfy.ai result for the same target and level, and no file that renders this page changed since, reuse it and say "Using the result from earlier in this conversation." Run again only when the user asks or a change was made.
+- If this conversation already has an Accessfy result for the same target and level, and no file that renders this page changed since, reuse it and say "Using the result from earlier in this conversation." Run again only when the user asks or a change was made.
 - Call the tool once. Do not repeat the call to get more findings unless the user asks.
 
 ## 3. Call the tool
@@ -56,7 +56,7 @@ If a message still contains a status number or an internal error code (older ser
 
 Use only values from the tool output. Print numbers exactly as given: do not recount, round or estimate. The same page must show the same score and the same number of findings as the accessfy.ai dashboard and the Chrome extension, so never derive a count from the findings you can see.
 
-1. **Header**: `accessfy.ai · <address or file name>`, and on the next line the scan and gate level: `gateLabel` from the output when present, otherwise `Scanned at WCAG 2.2 AAA · gate level <level>`. Never write `WCAG 2.2 <level>` alone: the page was scanned at AAA, whatever level was asked for.
+1. **Header**: `Accessfy · <address or file name>`, and on the next line the scan and gate level: `gateLabel` from the output when present, otherwise `Scanned at WCAG 2.2 AAA · gate level <level>`. Never write `WCAG 2.2 <level>` alone: the page was scanned at AAA, whatever level was asked for.
 2. **Score**: `score` as `<score>/100`. If `score` is null or the output has `unmeasurable`, write "Score: not measured" with the reason, and say that zero findings here does not mean the page is accessible. Never write 0 for a missing score.
 3. **Violations**: `Violations: <counts.wcagIssueCount>` (the number the Chrome extension shows on its main screen), then the counts from `counts.wcagBySeverity` (critical, serious, moderate, minor). On a separate line: `Improvement suggestions: <counts.bestPracticeIssueCount>` (best practice). Improvement suggestions are not WCAG failures and are not part of the violations number. If the output has no `counts` (older server versions), use `summary.total` and `summary.bySeverity` and leave out the improvement suggestions line.
    **Gate line**, only when the output has `gateCounts`: `Gate (level <gateLevel>): <gateCounts.total> automated WCAG violations at level <gateLevel> and below`, then `gateCounts.bySeverity`. This is the number a CI gate at that level uses. It can differ from the Violations number: only automated violations at or below the gate level count. If the output has no `gateCounts`, leave this line out.

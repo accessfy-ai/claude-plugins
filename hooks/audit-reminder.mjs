@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// accessfy.ai: ONE reminder per session after Write/Edit. No network call, uses no scans.
+// Accessfy: ONE reminder per session after Write/Edit. No network call, uses no scans.
 // Input: the Claude Code PostToolUse JSON (stdin). Output: { systemMessage }, only on the first matching edit.
 // Every error is swallowed (exit 0, no output): the reminder never breaks the user's work.
 import { createHash } from "node:crypto";
@@ -9,7 +9,7 @@ import { basename, extname, join } from "node:path";
 
 const UI_EXTENSIONS = new Set([".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte", ".astro"]);
 const REMINDER =
-  "accessfy.ai: you changed a page or UI component. You can check it for accessibility problems with /accessfy:audit.";
+  "Accessfy: you changed a page or UI component. You can check it for accessibility problems with /accessfy:audit.";
 const MARKER_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_INPUT_BYTES = 1024 * 1024;
 

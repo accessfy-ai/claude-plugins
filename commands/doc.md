@@ -1,10 +1,10 @@
 ---
-description: Check a Word (.docx) or PDF document for accessibility problems with accessfy.ai and repair Word files
+description: Check a Word (.docx) or PDF document for accessibility problems with Accessfy and repair Word files
 argument-hint: "<file.docx|file.pdf> [language, e.g. en-US]"
 allowed-tools: mcp__plugin_accessfy_accessfy__accessfy_remediate_document, mcp__accessfy__accessfy_remediate_document, mcp__plugin_accessfy_accessfy__accessfy_convert_pdf_form, mcp__accessfy__accessfy_convert_pdf_form
 ---
 
-Check one document with accessfy.ai.
+Check one document with Accessfy.
 
 Input: $ARGUMENTS
 
@@ -16,7 +16,7 @@ Input: $ARGUMENTS
 
 ## 2. Call the tool
 
-**Local server (the usual case).** If the input schema of `accessfy_remediate_document` has a `path` field (the accessfy.ai server runs on this computer, which is how this plugin starts it):
+**Local server (the usual case).** If the input schema of `accessfy_remediate_document` has a `path` field (the Accessfy server runs on this computer, which is how this plugin starts it):
 - Pass `path`: the file's path relative to the folder where Claude Code was started. Do not read the file, do not encode it and do not put its content in the call. The server reads the file itself. Documents up to 50 MB can be checked this way.
 - Pass `language` if given.
 - For a `.docx` file, also pass `out` as the original's folder with a trailing `/` (for example `docs/`, or `./` when the file is in the project folder itself). The server names the repaired copy `<name>-accessible.docx` next to the original; if that file already exists it picks a free name (`<name>-accessible-2.docx`) instead of replacing it. Never use the original's path as `out`, and do not pass a full file name: the document tools cannot replace an existing file. The server writes the repaired file and returns its path in `saved_file.path`.

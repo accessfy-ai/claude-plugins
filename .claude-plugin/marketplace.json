@@ -1,12 +1,12 @@
 {
   "name": "accessfy-plugins",
-  "description": "accessfy.ai accessibility plugins for Claude Code",
-  "owner": { "name": "accessfy.ai", "url": "https://accessfy.ai" },
+  "description": "Site · accessfy.ai — Accessfy accessibility plugins for Claude Code",
+  "owner": { "name": "Accessfy", "url": "https://accessfy.ai" },
   "plugins": [
     {
       "name": "accessfy",
       "source": "./",
-      "description": "Check pages and documents for WCAG 2.2 accessibility problems with accessfy.ai and fix them in your code: commands, an auditor agent and an edit reminder."
+      "description": "Site · accessfy.ai — Check pages and documents for WCAG 2.2 accessibility problems with Accessfy and fix them in your code: commands, an auditor agent and an edit reminder."
     }
   ]
 }

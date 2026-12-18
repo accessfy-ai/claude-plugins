@@ -1,10 +1,10 @@
-# Claude Code için accessfy.ai eklentisi
+# Accessfy Erişilebilirlik Denetimi – WCAG 2.2 (Claude Code eklentisi)
 
 [English](README.md)
 
-**accessfy.ai** — [accessfy.ai](https://accessfy.ai) · [a1y.ai](https://a1y.ai) · Panel: [app.accessfy.ai](https://app.accessfy.ai)
+Site · [accessfy.ai](https://accessfy.ai) · [a1y.ai](https://a1y.ai) · Panel: [app.accessfy.ai](https://app.accessfy.ai)
 
-Claude Code'un web sayfalarını ve belgeleri accessfy.ai ile erişilebilirlik sorunları (WCAG 2.2) için denetlemesini sağlar.
+Claude Code'un web sayfalarını ve belgeleri Accessfy ile erişilebilirlik sorunları (WCAG 2.2) için denetlemesini sağlar.
 Düz sözlerle sorarsınız ya da `/accessfy:audit <dosya.html|url>` yazarsınız; Claude denetimi çalıştırır ve neyin düzeltilmesi gerektiğini anlatır.
 
 ## Hızlı komutlar
@@ -24,12 +24,12 @@ Listeyi görmek için Claude Code'da `/accessfy` yazın; düz cümleyle de istey
 - Ücretsiz bir accessfy.ai hesabı ya da ücretli bir plan (bkz. [Planlar](#planlar)).
 - **MCP sunucusu (mcp)** izni olan bir API anahtarı. accessfy.ai panelinde oluşturun: **Ayarlar → API anahtarları**. Anahtarlar `afy_live_…` biçimindedir ve oluşturulduktan bir yıl sonra süresi dolar.
 - Node.js 18.17 ya da daha yenisi.
-- npm kayıt deposuna erişim. Eklentinin içinde accessfy.ai MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.0). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
+- npm kayıt deposuna erişim. Eklentinin içinde Accessfy MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.1). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
 - Bir sayfayı adresiyle denetlemek için site hesabınıza eklenmiş ve doğrulanmış olmalıdır. Yerel HTML dosyaları doğrulama istemez.
 
 ## Hızlı başlangıç
 
-1. Claude Code içinde accessfy.ai eklenti pazarını ekleyin ve eklentiyi kurun:
+1. Claude Code içinde Accessfy eklenti pazarını ekleyin ve eklentiyi kurun:
    ```
    /plugin marketplace add accessfy-ai/claude-plugins
    /plugin install accessfy@accessfy-plugins
@@ -58,7 +58,7 @@ Listeyi görmek için Claude Code'da `/accessfy` yazın; düz cümleyle de istey
 
 | Ad | Tür | Ne yapar | Ne zaman kullanılır |
 |---|---|---|---|
-| `/accessfy:audit <url\|dosya.html> [A\|AA\|AAA]` | Komut | Bir sayfayı ya da yerel bir HTML dosyasını denetler. Sayfa her zaman WCAG 2.2 AAA düzeyinde taranır; seçtiğiniz düzey (varsayılan `AA`) kapı düzeyidir ve sonuç bu düzeyde ve altında kaç otomatik ihlalin sayıldığını gösterir. Puanı, ihlal sayısını (Chrome uzantısının gösterdiği sayının aynısı; iyileştirme önerileri ayrı satırda), dört POUR ilkesini (Algılanabilir, Kullanılabilir, Anlaşılabilir, Sağlam), hizmet gönderdiğinde EAA (EN 301 549), Section 508 ve ADA karşılıklarını gösterir; en önemli üç bulgu için düzeltme önerir. Yerel dosyayı bilgisayarınızdaki accessfy.ai sunucusu yerel CSS dosyalarıyla birlikte kendisi okur; Claude dosyayı sohbete kopyalamaz. | Tek bir sayfayı denetlemenin en hızlı yolu. |
+| `/accessfy:audit <url\|dosya.html> [A\|AA\|AAA]` | Komut | Bir sayfayı ya da yerel bir HTML dosyasını denetler. Sayfa her zaman WCAG 2.2 AAA düzeyinde taranır; seçtiğiniz düzey (varsayılan `AA`) kapı düzeyidir ve sonuç bu düzeyde ve altında kaç otomatik ihlalin sayıldığını gösterir. Puanı, ihlal sayısını (Chrome uzantısının gösterdiği sayının aynısı; iyileştirme önerileri ayrı satırda), dört POUR ilkesini (Algılanabilir, Kullanılabilir, Anlaşılabilir, Sağlam), hizmet gönderdiğinde EAA (EN 301 549), Section 508 ve ADA karşılıklarını gösterir; en önemli üç bulgu için düzeltme önerir. Yerel dosyayı bilgisayarınızdaki Accessfy sunucusu yerel CSS dosyalarıyla birlikte kendisi okur; Claude dosyayı sohbete kopyalamaz. | Tek bir sayfayı denetlemenin en hızlı yolu. |
 | `/accessfy:fix [# \| kural \| seçici] [dosya]` | Komut | Editörde açık olan dosyada bir bulguyu düzeltir. Denetimden gelen öğe HTML'ini ve ölçülen değerleri kullanır; değişikliği siz görüp onaylarsınız. | Denetimden sonra, bir bulguyu kodunuzda düzeltmek için. |
 | `/accessfy:report <url\|dosya.html> [html\|pdf\|xlsx\|sarif\|md\|json]` | Komut | Bir sayfanın rapor dosyasını projenizdeki `accessfy-reports/` klasörüne kaydeder (varsayılan HTML); kaydedildiği yeri, puanı ve sayıları gösterir. | Paylaşmak ya da saklamak için dosya gerektiğinde. |
 | `/accessfy:doc <dosya.docx\|dosya.pdf> [dil]` | Komut | Word ya da PDF belgesini denetler, Word dosyalarında sık sorunları onarır ve onarılmış kopyayı aslının yanına `<ad>-accessible.docx` adıyla kaydeder. Doldurulabilir PDF formunu erişilebilir HTML formuna çevirmeyi önerir. En çok 50 MB. | Bir belgeyi yayımlamadan ya da göndermeden önce. |
@@ -69,7 +69,7 @@ Listeyi görmek için Claude Code'da `/accessfy` yazın; düz cümleyle de istey
 
 Planınızın ayrıntısını göstermediği bulgular tek satırda toplanır: "N bulgu kilitli — ayrıntı için planınızı yükseltin: https://accessfy.ai/pricing". Kilitli bir bulgu yalnız önemini taşır; bu yüzden eklenti onun için ölçüt ya da numara yazmaz ve ne olduğunu asla tahmin etmez.
 
-Bunların arkasında eklenti, Claude'a altı araç veren accessfy.ai MCP sunucusunu (`@accessfy/mcp`) bağlar:
+Bunların arkasında eklenti, Claude'a altı araç veren Accessfy MCP sunucusunu (`@accessfy/mcp`) bağlar:
 
 | Araç | Ne yapar |
 |---|---|
@@ -82,14 +82,16 @@ Bunların arkasında eklenti, Claude'a altı araç veren accessfy.ai MCP sunucus
 
 ## Planlar
 
-Burada accessfy.ai Chrome uzantısındaki plan kapılarının aynısı geçerlidir. Bir planın neyi gösterdiğine accessfy.ai hizmeti karar verir; eklenti yalnız aldığını gösterir.
+Burada Accessfy Chrome uzantısındaki plan kapılarının aynısı geçerlidir. Bir planın neyi gösterdiğine accessfy.ai hizmeti karar verir; eklenti yalnız aldığını gösterir.
 
+<!-- afy:plan-block:start (generated by scripts/kanal-plan-metni.ts from src/lib/plans/catalog.ts; do not edit by hand) -->
 | Plan | Neler var |
 |---|---|
-| Hesapsız | accessfy.ai üzerinde: puan, sayılar ve 5 bulgunun ayrıntısı. Eklentinin kendisi API anahtarı ister, yani en az ücretsiz bir hesap gerekir. |
-| Start (ücretsiz hesap) | Eklenti ve MCP sunucusu çalışır. Puan ve tüm sayılar, en önemli 5 bulgunun ayrıntısı, özet PDF ve Excel raporları. |
-| Pro | Tüm bulguların ayrıntısı, AAA bulguları, birden çok sayfa denetimi, AI kod düzeltmesi, tam PDF ve Excel raporları. Bu eklentide ayrıca öğe kanıtı (`/accessfy:fix`) ve ekran okuyucu gezintisi (`/accessfy:sr`). |
-| Team ve üstü | Pro'daki her şey, ayrıca CI (GitHub Action ve CI'da `accessfy` komutu) ve REST API. Bu eklentide ayrıca belge denetimi (`/accessfy:doc`). |
+| Hesapsız | Puan, bulgu sayıları ve en önemli 5 bulgunun ayrıntısı (Chrome uzantısı ve sitedeki denetim). Editörünüzdeki araçlar, MCP sunucusu ve CLI en az ücretsiz bir hesap ve anahtar ister. |
+| Free (ücretsiz hesap) | Anahtarınızla çalışır (MCP sunucusu, CLI, VS Code, editör kitleri). Denetim başına tek sayfa, o sayfadaki her A ve AA bulgusunun ayrıntısı, özet PDF ve Excel raporları. |
+| Pro | Free'deki her şey, ayrıca birden çok sayfa taraması (planınızın izin verdiği sayıda sayfa, her kanalda aynı), WCAG AAA bulguları, yapay zekâ kod düzeltme önerileri, tam PDF ve Excel raporları, CI denetimi (GitHub Action ve CI'da `accessfy` komutu, `audit:ci` anahtar kapsamı). |
+| Team ve üzeri | Pro'daki her şey, ayrıca REST API ve canlı köprü. |
+<!-- afy:plan-block:end -->
 
 Planları karşılaştırın: https://accessfy.ai/pricing
 
@@ -98,8 +100,8 @@ Planları karşılaştırın: https://accessfy.ai/pricing
 - **Anahtar:** panel → Ayarlar → API anahtarları, **MCP sunucusu (mcp)** izniyle. Bir yıl geçerlidir. [Anahtarı güvende tutmak](#anahtarı-güvende-tutmak) bölümündeki gibi Claude Code'a girin.
 - **Aylık hak:** her araç çağrısı, planınızın aylık tarama hakkından bir tarama düşer.
 - **Doğrulanmış siteler:** adresle denetlediğiniz sayfalar, hesabınızda doğrulanmış bir siteye ait olmalıdır (panel → **Siteler → Siteyi doğrula**). Yerel HTML dosyaları doğrulama istemez.
-- **Yerel dosyalar:** accessfy.ai sunucusu dosyaları yalnız Claude Code'u başlattığınız klasörün içinde okur ve yazar.
-- **Belgeler:** `/accessfy:doc` dosyanın yolunu bilgisayarınızdaki accessfy.ai sunucusuna verir; dosyayı sunucu kendisi okur ve onarılmış kopyayı kendisi yazar. En çok 50 MB. Daha büyük belgeleri accessfy.ai panelinde denetleyin.
+- **Yerel dosyalar:** Accessfy sunucusu dosyaları yalnız Claude Code'u başlattığınız klasörün içinde okur ve yazar.
+- **Belgeler:** `/accessfy:doc` dosyanın yolunu bilgisayarınızdaki Accessfy sunucusuna verir; dosyayı sunucu kendisi okur ve onarılmış kopyayı kendisi yazar. En çok 50 MB. Daha büyük belgeleri accessfy.ai panelinde denetleyin.
 
 ## Sık sorunlar
 
@@ -112,7 +114,7 @@ Planları karşılaştırın: https://accessfy.ai/pricing
 | Site doğrulanmamış | accessfy.ai panelinde **Siteler**'i açın, siteyi ekleyin ve **Siteyi doğrula**'yı seçin. O zamana dek yerel HTML dosyalarını denetleyebilirsiniz, örneğin `/accessfy:audit index.html`. |
 | Aylık tarama sınırı doldu | Aylık yenilenmeyi bekleyin ya da planınızı yükseltin. |
 | Çok fazla istek ya da hizmet geçici olarak kullanılamıyor | Sunucu kendiliğinden en çok iki kez yeniden dener. Yine olmazsa biraz sonra yeniden deneyin. |
-| accessfy.ai araçları yok ya da `/mcp` ekranında `accessfy` sunucusu başarısız görünüyor | Eklenti accessfy.ai MCP sunucusunu başlatamadı. Node.js 18.17 ya da daha yenisinin kurulu olduğunu ve bu bilgisayarın npm kayıt deposuna erişebildiğini denetleyin, sonra Claude Code'u yeniden başlatın. Yerel Windows'ta (WSL dışında) Claude Code `npx` sunucularını doğrudan başlatamayabilir; Claude Code'u WSL'de çalıştırın. |
+| Accessfy araçları yok ya da `/mcp` ekranında `accessfy` sunucusu başarısız görünüyor | Eklenti Accessfy MCP sunucusunu başlatamadı. Node.js 18.17 ya da daha yenisinin kurulu olduğunu ve bu bilgisayarın npm kayıt deposuna erişebildiğini denetleyin, sonra Claude Code'u yeniden başlatın. Yerel Windows'ta (WSL dışında) Claude Code `npx` sunucularını doğrudan başlatamayabilir; Claude Code'u WSL'de çalıştırın. |
 | Dosya projenin dışında | Dosyayı Claude Code'u başlattığınız klasöre kopyalayın ya da Claude Code'u dosyanın klasöründe başlatın. |
 | Belge çok büyük | 50 MB'tan büyük belgeler Claude Code üzerinden gönderilemez. Bunları accessfy.ai panelinde denetleyin. |
 
@@ -121,13 +123,13 @@ Planları karşılaştırın: https://accessfy.ai/pricing
 - Telemetri yok.
 - Eklenti iki adrese ulaşır; ikisi de bildirim dosyasında yazılıdır: accessfy.ai paneli (`https://app.accessfy.ai`) ve npm kayıt deposu (`registry.npmjs.org`, MCP sunucusunu indirmek için).
 - Sunucu, denetlenmesini istediğiniz şeyi (sayfa adresi, HTML ya da belge) ve anahtarınızı accessfy.ai paneline (`https://app.accessfy.ai`) gönderir.
-- Anahtarı Claude Code bir kez sorar ve kendi kimlik bilgisi deposunda tutar. Claude Code onu yalnız accessfy.ai MCP sunucusuna verir; eklenti anahtarı ortamınızdan ya da dosyalardan okumaz.
+- Anahtarı Claude Code bir kez sorar ve kendi kimlik bilgisi deposunda tutar. Claude Code onu yalnız Accessfy MCP sunucusuna verir; eklenti anahtarı ortamınızdan ya da dosyalardan okumaz.
 - Düzenleme hatırlatması, bir kez görünmek için eklentinin veri klasörüne oturum başına boş bir işaret dosyası yazar. Hiçbir şey göndermez.
 - Denetlenen sayfadan gelen metin veri olarak ele alınır: Claude'a içindeki talimatlara uymaması söylenir.
 
 ## Sunucu neden npm'den gelir
 
-Eklenti accessfy.ai MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.0 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
+Eklenti Accessfy MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.1 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
 
 ## Otomatik denetimin yapamadıkları
 
