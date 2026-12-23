@@ -24,7 +24,7 @@ Listeyi görmek için Claude Code'da `/accessfy` yazın; düz cümleyle de istey
 - Ücretsiz bir accessfy.ai hesabı ya da ücretli bir plan (bkz. [Planlar](#planlar)).
 - **MCP sunucusu (mcp)** izni olan bir API anahtarı. accessfy.ai panelinde oluşturun: **Ayarlar → API anahtarları**. Anahtarlar `afy_live_…` biçimindedir ve oluşturulduktan bir yıl sonra süresi dolar.
 - Node.js 18.17 ya da daha yenisi.
-- npm kayıt deposuna erişim. Eklentinin içinde Accessfy MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.2). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
+- npm kayıt deposuna erişim. Eklentinin içinde Accessfy MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.3). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
 - Bir sayfayı adresiyle denetlemek için site hesabınıza eklenmiş ve doğrulanmış olmalıdır. Yerel HTML dosyaları doğrulama istemez.
 
 ## Hızlı başlangıç
@@ -129,7 +129,7 @@ Planları karşılaştırın: https://accessfy.ai/pricing
 
 ## Sunucu neden npm'den gelir
 
-Eklenti Accessfy MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.2 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
+Eklenti Accessfy MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.3 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
 
 ## Otomatik denetimin yapamadıkları
 

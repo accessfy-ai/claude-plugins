@@ -2,6 +2,14 @@
 
 All notable changes to the accessfy.ai plugin for Claude Code. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.3] - 2026-12-23
+
+Site · [accessfy.ai](https://accessfy.ai)
+
+### Changed
+
+- Pinned to the Accessfy MCP server `@accessfy/mcp` version 0.2.3. That version changes only its packaging; the commands and results stay the same.
+
 ## [0.2.2] - 2026-12-23
 
 Site · [accessfy.ai](https://accessfy.ai)
