@@ -11,7 +11,7 @@ Düz sözlerle sorarsınız ya da `/accessfy:audit <dosya.html|url>` yazarsını
 
 | Komut | Ne yapar |
 |---|---|
-| `/accessfy:audit <url\|dosya.html> [A\|AA\|AAA]` | Sayfayı ya da HTML dosyasını denetler: puan, kapı düzeyi, POUR ilkeleri, standartlar, bulgular |
+| `/accessfy:audit <url\|dosya.html> [A\|AA\|AAA]` | Sayfayı ya da HTML dosyasını denetler: skor, kapı düzeyi, POUR ilkeleri, standartlar, bulgular |
 | `/accessfy:fix [bulgu no \| kural \| seçici] [dosya]` | Editörde açık dosyadaki bir bulguyu düzeltir |
 | `/accessfy:report <url\|dosya.html> [html\|pdf\|xlsx\|sarif\|md\|json]` | Rapor dosyası kaydeder |
 | `/accessfy:sr <url\|dosya.html> [linear\|headings\|landmarks\|links\|forms\|tab]` | Ekran okuyucunun sayfada nasıl ilerlediğini gösterir |
@@ -24,7 +24,7 @@ Listeyi görmek için Claude Code'da `/accessfy` yazın; düz cümleyle de istey
 - Ücretsiz bir accessfy.ai hesabı ya da ücretli bir plan (bkz. [Planlar](#planlar)).
 - **MCP sunucusu (mcp)** izni olan bir API anahtarı. accessfy.ai panelinde oluşturun: **Ayarlar → API anahtarları**. Anahtarlar `afy_live_…` biçimindedir ve oluşturulduktan bir yıl sonra süresi dolar.
 - Node.js 18.17 ya da daha yenisi.
-- npm kayıt deposuna erişim. Eklentinin içinde Accessfy MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.1). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
+- npm kayıt deposuna erişim. Eklentinin içinde Accessfy MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.2). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
 - Bir sayfayı adresiyle denetlemek için site hesabınıza eklenmiş ve doğrulanmış olmalıdır. Yerel HTML dosyaları doğrulama istemez.
 
 ## Hızlı başlangıç
@@ -58,12 +58,12 @@ Listeyi görmek için Claude Code'da `/accessfy` yazın; düz cümleyle de istey
 
 | Ad | Tür | Ne yapar | Ne zaman kullanılır |
 |---|---|---|---|
-| `/accessfy:audit <url\|dosya.html> [A\|AA\|AAA]` | Komut | Bir sayfayı ya da yerel bir HTML dosyasını denetler. Sayfa her zaman WCAG 2.2 AAA düzeyinde taranır; seçtiğiniz düzey (varsayılan `AA`) kapı düzeyidir ve sonuç bu düzeyde ve altında kaç otomatik ihlalin sayıldığını gösterir. Puanı, ihlal sayısını (Chrome uzantısının gösterdiği sayının aynısı; iyileştirme önerileri ayrı satırda), dört POUR ilkesini (Algılanabilir, Kullanılabilir, Anlaşılabilir, Sağlam), hizmet gönderdiğinde EAA (EN 301 549), Section 508 ve ADA karşılıklarını gösterir; en önemli üç bulgu için düzeltme önerir. Yerel dosyayı bilgisayarınızdaki Accessfy sunucusu yerel CSS dosyalarıyla birlikte kendisi okur; Claude dosyayı sohbete kopyalamaz. | Tek bir sayfayı denetlemenin en hızlı yolu. |
+| `/accessfy:audit <url\|dosya.html> [A\|AA\|AAA]` | Komut | Bir sayfayı ya da yerel bir HTML dosyasını denetler. Sayfa her zaman WCAG 2.2 AAA düzeyinde taranır; seçtiğiniz düzey (varsayılan `AA`) kapı düzeyidir ve sonuç bu düzeyde ve altında kaç otomatik ihlalin sayıldığını gösterir. Skoru, ihlal sayısını (Chrome uzantısının gösterdiği sayının aynısı; iyileştirme önerileri ayrı satırda), dört POUR ilkesini (Algılanabilir, Kullanılabilir, Anlaşılabilir, Sağlam), hizmet gönderdiğinde EAA (EN 301 549), Section 508 ve ADA karşılıklarını gösterir; en önemli üç bulgu için düzeltme önerir. Yerel dosyayı bilgisayarınızdaki Accessfy sunucusu yerel CSS dosyalarıyla birlikte kendisi okur; Claude dosyayı sohbete kopyalamaz. | Tek bir sayfayı denetlemenin en hızlı yolu. |
 | `/accessfy:fix [# \| kural \| seçici] [dosya]` | Komut | Editörde açık olan dosyada bir bulguyu düzeltir. Denetimden gelen öğe HTML'ini ve ölçülen değerleri kullanır; değişikliği siz görüp onaylarsınız. | Denetimden sonra, bir bulguyu kodunuzda düzeltmek için. |
-| `/accessfy:report <url\|dosya.html> [html\|pdf\|xlsx\|sarif\|md\|json]` | Komut | Bir sayfanın rapor dosyasını projenizdeki `accessfy-reports/` klasörüne kaydeder (varsayılan HTML); kaydedildiği yeri, puanı ve sayıları gösterir. | Paylaşmak ya da saklamak için dosya gerektiğinde. |
+| `/accessfy:report <url\|dosya.html> [html\|pdf\|xlsx\|sarif\|md\|json]` | Komut | Bir sayfanın rapor dosyasını projenizdeki `accessfy-reports/` klasörüne kaydeder (varsayılan HTML); kaydedildiği yeri, skoru ve sayıları gösterir. | Paylaşmak ya da saklamak için dosya gerektiğinde. |
 | `/accessfy:doc <dosya.docx\|dosya.pdf> [dil]` | Komut | Word ya da PDF belgesini denetler, Word dosyalarında sık sorunları onarır ve onarılmış kopyayı aslının yanına `<ad>-accessible.docx` adıyla kaydeder. Doldurulabilir PDF formunu erişilebilir HTML formuna çevirmeyi önerir. En çok 50 MB. | Bir belgeyi yayımlamadan ya da göndermeden önce. |
 | `/accessfy:sr <url\|dosya.html>` | Komut | Bir ekran okuyucunun sayfada nasıl gezindiğini gösterir: ne okuduğunu, Tab sırasını, klavyenin takıldığı yerleri ve adı olmayan form alanlarını. | Yalnız klavyeyle ya da ekran okuyucuyla ortaya çıkan sorunları bulmak için. |
-| `accessfy-auditor` | Ajan | Döngünün tamamını yürütür: sayfayı denetler, kanıtı okur, kodu düzeltir, sonra bir kez daha denetleyip önceki ve sonraki puanı gösterir. Siz istemedikçe bir görevde her sayfayı en çok iki kez denetler. | Sorunların yalnız listelenmesini değil, kodunuzda düzeltilmesini istediğinizde. |
+| `accessfy-auditor` | Ajan | Döngünün tamamını yürütür: sayfayı denetler, kanıtı okur, kodu düzeltir, sonra bir kez daha denetleyip önceki ve sonraki skoru gösterir. Siz istemedikçe bir görevde her sayfayı en çok iki kez denetler. | Sorunların yalnız listelenmesini değil, kodunuzda düzeltilmesini istediğinizde. |
 | `accessfy-audit` | Beceri | Erişilebilirlik, WCAG, kontrast, görsel açıklamaları, klavye kullanımı ya da ekran okuyucular hakkında sorduğunuzda Claude onu kendiliğinden kullanır. | Sadece sorun, örneğin "Bu sayfa erişilebilir mi?" |
 | Düzenleme hatırlatması | Kanca | Claude bir `.html`, `.htm`, `.jsx`, `.tsx`, `.vue`, `.svelte` ya da `.astro` dosyası yazdığında ya da düzenlediğinde, oturumda bir kez "/accessfy:audit ile denetleyebilirsiniz" hatırlatmasını (İngilizce) gösterir. Ağ çağrısı yapmaz, tarama harcamaz. Node.js PATH'te yoksa sessiz kalır. Kapatmak için `ACCESSFY_EDIT_REMINDER=0`. | Kendiliğinden çalışır. |
 
@@ -73,12 +73,12 @@ Bunların arkasında eklenti, Claude'a altı araç veren Accessfy MCP sunucusunu
 
 | Araç | Ne yapar |
 |---|---|
-| `accessfy_audit_page` | Bir web sayfasını, yerel bir HTML dosyasını ya da HTML parçasını WCAG 2.2'ye göre denetler; puanı ve bulunan sorunları döndürür. |
+| `accessfy_audit_page` | Bir web sayfasını, yerel bir HTML dosyasını ya da HTML parçasını WCAG 2.2'ye göre denetler; skoru ve bulunan sorunları döndürür. |
 | `accessfy_get_element_evidence` | Bir sayfa adresindeki tek bir sorunun kanıtını getirir: öğenin HTML'i, çevresi ve kırpılmış ekran görüntüsü. |
 | `accessfy_remediate_document` | Word (.docx) ya da PDF belgesini denetler; Word dosyalarında sık sorunları onarır. |
 | `accessfy_convert_pdf_form` | Doldurulabilir bir PDF formunu erişilebilir bir HTML formuna çevirir. Sonucu bir kişi gözden geçirmelidir. |
 | `accessfy_screen_reader_simulate` | Bir ekran okuyucunun sayfada nasıl gezindiğini gösterir: ne okuduğunu, Tab tuşu sırasını, klavyenin takılıp kaldığı yerleri ve adı olmayan form alanlarını. |
-| `accessfy_export_report` | Rapor dosyasını (HTML, PDF, Excel, SARIF, Markdown ya da JSON) kaydeder; yolunu, puanı ve sayıları döndürür. |
+| `accessfy_export_report` | Rapor dosyasını (HTML, PDF, Excel, SARIF, Markdown ya da JSON) kaydeder; yolunu, skoru ve sayıları döndürür. |
 
 ## Planlar
 
@@ -87,7 +87,7 @@ Burada Accessfy Chrome uzantısındaki plan kapılarının aynısı geçerlidir.
 <!-- afy:plan-block:start (generated by scripts/kanal-plan-metni.ts from src/lib/plans/catalog.ts; do not edit by hand) -->
 | Plan | Neler var |
 |---|---|
-| Hesapsız | Puan, bulgu sayıları ve en önemli 5 bulgunun ayrıntısı (Chrome uzantısı ve sitedeki denetim). Editörünüzdeki araçlar, MCP sunucusu ve CLI en az ücretsiz bir hesap ve anahtar ister. |
+| Hesapsız | Skor, bulgu sayıları ve en önemli 5 bulgunun ayrıntısı (Chrome uzantısı ve sitedeki denetim). Editörünüzdeki araçlar, MCP sunucusu ve CLI en az ücretsiz bir hesap ve anahtar ister. |
 | Free (ücretsiz hesap) | Anahtarınızla çalışır (MCP sunucusu, CLI, VS Code, editör kitleri). Denetim başına tek sayfa, o sayfadaki her A ve AA bulgusunun ayrıntısı, özet PDF ve Excel raporları. |
 | Pro | Free'deki her şey, ayrıca birden çok sayfa taraması (planınızın izin verdiği sayıda sayfa, her kanalda aynı), WCAG AAA bulguları, yapay zekâ kod düzeltme önerileri, tam PDF ve Excel raporları, CI denetimi (GitHub Action ve CI'da `accessfy` komutu, `audit:ci` anahtar kapsamı). |
 | Team ve üzeri | Pro'daki her şey, ayrıca REST API ve canlı köprü. |
@@ -129,7 +129,7 @@ Planları karşılaştırın: https://accessfy.ai/pricing
 
 ## Sunucu neden npm'den gelir
 
-Eklenti Accessfy MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.1 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
+Eklenti Accessfy MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.2 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
 
 ## Otomatik denetimin yapamadıkları
 

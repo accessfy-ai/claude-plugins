@@ -24,7 +24,7 @@ Type `/accessfy` in Claude Code to see the list; you can also ask in plain words
 - A free accessfy.ai account or a paid plan (see [Plans](#plans)).
 - An API key with the **MCP server (mcp)** permission. Create it in the accessfy.ai dashboard: **Settings → API keys**. Keys look like `afy_live_…` and expire one year after you create them.
 - Node.js 18.17 or newer.
-- Access to the npm registry. The plugin does not contain the Accessfy MCP server: when Claude Code starts, the plugin downloads it from npm and runs it with `npx` (package `@accessfy/mcp`, version 0.2.1). Later starts use the copy npm keeps on your computer. See [Why the server comes from npm](#why-the-server-comes-from-npm).
+- Access to the npm registry. The plugin does not contain the Accessfy MCP server: when Claude Code starts, the plugin downloads it from npm and runs it with `npx` (package `@accessfy/mcp`, version 0.2.2). Later starts use the copy npm keeps on your computer. See [Why the server comes from npm](#why-the-server-comes-from-npm).
 - To check a page by its address, the site must be added to your account and verified. Local HTML files need no verification.
 
 ## Quick start
@@ -131,7 +131,7 @@ Compare the plans: https://accessfy.ai/pricing
 
 ## Why the server comes from npm
 
-The plugin starts the Accessfy MCP server with `npx -y -p @accessfy/mcp@0.2.1 accessfy-mcp`, pinned to one exact version, so the code that runs changes only when a new plugin version changes this line. The server is not copied into the plugin because it is the same package as the `accessfy` command line, the GitHub Action and the setups for other editors: one published, versioned package keeps them identical. npm downloads the package and its two dependencies (`@modelcontextprotocol/sdk` and `zod`) from `registry.npmjs.org` the first time; later starts use npm's local copy.
+The plugin starts the Accessfy MCP server with `npx -y -p @accessfy/mcp@0.2.2 accessfy-mcp`, pinned to one exact version, so the code that runs changes only when a new plugin version changes this line. The server is not copied into the plugin because it is the same package as the `accessfy` command line, the GitHub Action and the setups for other editors: one published, versioned package keeps them identical. npm downloads the package and its two dependencies (`@modelcontextprotocol/sdk` and `zod`) from `registry.npmjs.org` the first time; later starts use npm's local copy.
 
 ## What automated checks cannot do
 

@@ -2,6 +2,15 @@
 
 All notable changes to the accessfy.ai plugin for Claude Code. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-23
+
+Site · [accessfy.ai](https://accessfy.ai)
+
+### Changed
+
+- Pinned to the Accessfy MCP server `@accessfy/mcp` version 0.2.2. Reports saved with `/accessfy:report` have finding messages in the report language, and they say that no errors were found only when the result is clean.
+- Turkish texts use the word "skor" for the score everywhere; the numbers do not change.
+
 ## [0.2.1] - 2026-12-21
 
 Site · [accessfy.ai](https://accessfy.ai)
