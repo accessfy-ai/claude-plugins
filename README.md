@@ -24,7 +24,7 @@ Type `/accessfy` in Claude Code to see the list; you can also ask in plain words
 - A free accessfy.ai account or a paid plan (see [Plans](#plans)).
 - An API key with the **MCP server (mcp)** permission. Create it in the accessfy.ai dashboard: **Settings → API keys**. Keys look like `afy_live_…` and expire one year after you create them.
 - Node.js 18.17 or newer.
-- Access to the npm registry. The plugin does not contain the Accessfy MCP server: when Claude Code starts, the plugin downloads it from npm and runs it with `npx` (package `@accessfy/mcp`, version 0.2.3). Later starts use the copy npm keeps on your computer. See [Why the server comes from npm](#why-the-server-comes-from-npm).
+- Access to the npm registry. The plugin does not contain the Accessfy MCP server: when Claude Code starts, the plugin downloads it from npm and runs it with `npx` (package `@accessfy/mcp`, version 0.2.4). Later starts use the copy npm keeps on your computer. See [Why the server comes from npm](#why-the-server-comes-from-npm).
 - To check a page by its address, the site must be added to your account and verified. Local HTML files need no verification.
 
 ## Quick start
@@ -88,8 +88,8 @@ The same plan gates apply here as in the Accessfy Chrome extension. What a plan 
 | Plan | What you get |
 |---|---|
 | No account | Score, finding counts and the details of the 5 most important findings (Chrome extension and website check). The tools in your editor, the MCP server and the CLI need at least a free account and a key. |
-| Free (free account) | Works with your key (MCP server, CLI, VS Code, editor kits). One page per check, the details of every A and AA finding on that page, summary PDF and Excel reports. |
-| Pro | Everything in Free, plus multi-page scans (as many pages as your plan allows, the same in every channel), WCAG AAA findings, AI code fix suggestions, full PDF and Excel reports, CI checks (the GitHub Action and the `accessfy` command in CI, `audit:ci` key scope). |
+| Free (free account) | Works with your key (MCP server, CLI, VS Code, editor kits). One page per check, the details of every A and AA finding on that page, summary PDF and Excel reports; AI code fix suggestions in the accessfy.ai dashboard, paid from your monthly AI credits. |
+| Pro | Everything in Free, plus multi-page scans (as many pages as your plan allows, the same in every channel), WCAG AAA findings, full PDF and Excel reports, CI checks (the GitHub Action and the `accessfy` command in CI, `audit:ci` key scope). |
 | Team and above | Everything in Pro, plus the REST API and the live bridge. |
 <!-- afy:plan-block:end -->
 
@@ -131,7 +131,7 @@ Compare the plans: https://accessfy.ai/pricing
 
 ## Why the server comes from npm
 
-The plugin starts the Accessfy MCP server with `npx -y -p @accessfy/mcp@0.2.3 accessfy-mcp`, pinned to one exact version, so the code that runs changes only when a new plugin version changes this line. The server is not copied into the plugin because it is the same package as the `accessfy` command line, the GitHub Action and the setups for other editors: one published, versioned package keeps them identical. npm downloads the package and its two dependencies (`@modelcontextprotocol/sdk` and `zod`) from `registry.npmjs.org` the first time; later starts use npm's local copy.
+The plugin starts the Accessfy MCP server with `npx -y -p @accessfy/mcp@0.2.4 accessfy-mcp`, pinned to one exact version, so the code that runs changes only when a new plugin version changes this line. The server is not copied into the plugin because it is the same package as the `accessfy` command line, the GitHub Action and the setups for other editors: one published, versioned package keeps them identical. npm downloads the package and its two dependencies (`@modelcontextprotocol/sdk` and `zod`) from `registry.npmjs.org` the first time; later starts use npm's local copy.
 
 ## What automated checks cannot do
 

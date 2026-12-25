@@ -2,6 +2,14 @@
 
 All notable changes to the accessfy.ai plugin for Claude Code. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.4] - 2026-12-25
+
+Site · [accessfy.ai](https://accessfy.ai)
+
+### Changed
+
+- Pinned to the Accessfy MCP server `@accessfy/mcp` version 0.2.4. Slow pages now return their result: the tools wait up to five minutes for a page.
+
 ## [0.2.3] - 2026-12-23
 
 Site · [accessfy.ai](https://accessfy.ai)

@@ -24,7 +24,7 @@ Listeyi görmek için Claude Code'da `/accessfy` yazın; düz cümleyle de istey
 - Ücretsiz bir accessfy.ai hesabı ya da ücretli bir plan (bkz. [Planlar](#planlar)).
 - **MCP sunucusu (mcp)** izni olan bir API anahtarı. accessfy.ai panelinde oluşturun: **Ayarlar → API anahtarları**. Anahtarlar `afy_live_…` biçimindedir ve oluşturulduktan bir yıl sonra süresi dolar.
 - Node.js 18.17 ya da daha yenisi.
-- npm kayıt deposuna erişim. Eklentinin içinde Accessfy MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.3). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
+- npm kayıt deposuna erişim. Eklentinin içinde Accessfy MCP sunucusu yoktur: Claude Code başlarken eklenti sunucuyu npm'den indirir ve `npx` ile çalıştırır (paket `@accessfy/mcp`, sürüm 0.2.4). Sonraki açılışlarda npm'in bilgisayarınızda tuttuğu kopya kullanılır. Bkz. [Sunucu neden npm'den gelir](#sunucu-neden-npmden-gelir).
 - Bir sayfayı adresiyle denetlemek için site hesabınıza eklenmiş ve doğrulanmış olmalıdır. Yerel HTML dosyaları doğrulama istemez.
 
 ## Hızlı başlangıç
@@ -88,8 +88,8 @@ Burada Accessfy Chrome uzantısındaki plan kapılarının aynısı geçerlidir.
 | Plan | Neler var |
 |---|---|
 | Hesapsız | Skor, bulgu sayıları ve en önemli 5 bulgunun ayrıntısı (Chrome uzantısı ve sitedeki denetim). Editörünüzdeki araçlar, MCP sunucusu ve CLI en az ücretsiz bir hesap ve anahtar ister. |
-| Free (ücretsiz hesap) | Anahtarınızla çalışır (MCP sunucusu, CLI, VS Code, editör kitleri). Denetim başına tek sayfa, o sayfadaki her A ve AA bulgusunun ayrıntısı, özet PDF ve Excel raporları. |
-| Pro | Free'deki her şey, ayrıca birden çok sayfa taraması (planınızın izin verdiği sayıda sayfa, her kanalda aynı), WCAG AAA bulguları, yapay zekâ kod düzeltme önerileri, tam PDF ve Excel raporları, CI denetimi (GitHub Action ve CI'da `accessfy` komutu, `audit:ci` anahtar kapsamı). |
+| Free (ücretsiz hesap) | Anahtarınızla çalışır (MCP sunucusu, CLI, VS Code, editör kitleri). Denetim başına tek sayfa, o sayfadaki her A ve AA bulgusunun ayrıntısı, özet PDF ve Excel raporları; accessfy.ai panelinde yapay zekâ kod düzeltme önerileri (aylık yapay zekâ kredinizden düşer). |
+| Pro | Free'deki her şey, ayrıca birden çok sayfa taraması (planınızın izin verdiği sayıda sayfa, her kanalda aynı), WCAG AAA bulguları, tam PDF ve Excel raporları, CI denetimi (GitHub Action ve CI'da `accessfy` komutu, `audit:ci` anahtar kapsamı). |
 | Team ve üzeri | Pro'daki her şey, ayrıca REST API ve canlı köprü. |
 <!-- afy:plan-block:end -->
 
@@ -129,7 +129,7 @@ Planları karşılaştırın: https://accessfy.ai/pricing
 
 ## Sunucu neden npm'den gelir
 
-Eklenti Accessfy MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.3 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
+Eklenti Accessfy MCP sunucusunu `npx -y -p @accessfy/mcp@0.2.4 accessfy-mcp` ile, tek bir kesin sürüme sabitlenmiş olarak başlatır; çalışan kod yalnız yeni bir eklenti sürümü bu satırı değiştirdiğinde değişir. Sunucu eklentinin içine kopyalanmaz, çünkü `accessfy` komut satırı aracı, GitHub Action ve diğer editörlerin kurulumlarıyla aynı pakettir: yayımlanmış, sürümlü tek paket hepsini aynı tutar. npm paketi ve iki bağımlılığını (`@modelcontextprotocol/sdk` ve `zod`) ilk seferde `registry.npmjs.org` adresinden indirir; sonraki açılışlarda npm'in yerel kopyası kullanılır.
 
 ## Otomatik denetimin yapamadıkları
 
